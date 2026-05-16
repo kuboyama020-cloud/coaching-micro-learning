@@ -6,7 +6,405 @@
   <meta name="format-detection" content="telephone=no">
   <meta name="theme-color" content="#207866">
   <title>人との関わり方ミニ体験</title>
-  <link rel="stylesheet" href="style.css">
+  <style>
+:root {
+  --bg: #f6f2e9;
+  --card: #fffdf8;
+  --text: #24312d;
+  --muted: #65736f;
+  --primary: #207866;
+  --primary-dark: #125547;
+  --accent: #f2b84b;
+  --accent-soft: #fff2cf;
+  --line: #dfd7c8;
+  --good: #0f7d62;
+  --careful: #a85f00;
+  --bad: #a63838;
+  --shadow: 0 16px 40px rgba(50, 43, 31, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(242, 184, 75, 0.26), transparent 34rem),
+    var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.app-header,
+main,
+.app-footer {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding-inline: 18px;
+}
+
+.app-header {
+  padding-top: 30px;
+  padding-bottom: 18px;
+}
+
+.eyebrow,
+.section-label {
+  margin: 0 0 8px;
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 16px;
+  font-size: clamp(2.2rem, 12vw, 4rem);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  margin-bottom: 14px;
+  font-size: clamp(1.45rem, 7vw, 2rem);
+  line-height: 1.35;
+}
+
+h3 {
+  margin-bottom: 10px;
+  font-size: 1.18rem;
+}
+
+.lead {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.card {
+  margin: 18px 0;
+  padding: 24px 18px;
+  background: var(--card);
+  border: 1px solid rgba(223, 215, 200, 0.9);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.intro-card {
+  border-top: 8px solid var(--accent);
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.feature-grid span {
+  display: block;
+  padding: 12px;
+  background: var(--accent-soft);
+  border-radius: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.section-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 12px 0 18px;
+  padding: 8px;
+  background: rgba(246, 242, 233, 0.94);
+  backdrop-filter: blur(10px);
+}
+
+.section-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 8px;
+  color: var(--primary-dark);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.flow-list {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 16px;
+  background: #f9f6ee;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.flow-list p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.flow-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: #fff;
+  background: var(--primary);
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+.support-text {
+  color: var(--muted);
+}
+
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0;
+  color: var(--primary-dark);
+  font-weight: 800;
+}
+
+.interactive-area {
+  display: grid;
+  gap: 12px;
+}
+
+.scenario-box {
+  padding: 18px;
+  background: #f9f6ee;
+  border-left: 6px solid var(--accent);
+  border-radius: 18px;
+}
+
+.choice-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.choice-button,
+.primary-button,
+.secondary-button {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 18px;
+  cursor: pointer;
+  font-weight: 800;
+  text-align: left;
+  touch-action: manipulation;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.choice-button {
+  color: var(--text);
+  background: #ffffff;
+  border: 2px solid var(--line);
+}
+
+.choice-button:hover,
+.choice-button:focus-visible,
+.primary-button:hover,
+.primary-button:focus-visible,
+.secondary-button:hover,
+.secondary-button:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(32, 120, 102, 0.14);
+  outline: 3px solid rgba(242, 184, 75, 0.35);
+}
+
+.choice-button.correct {
+  border-color: var(--good);
+  background: #e8f5f1;
+}
+
+.choice-button.incorrect {
+  border-color: var(--bad);
+  background: #fff0f0;
+}
+
+.choice-button:disabled {
+  cursor: default;
+  opacity: 0.92;
+}
+
+.primary-button {
+  margin-top: 14px;
+  color: #fff;
+  background: var(--primary);
+  text-align: center;
+}
+
+.secondary-button {
+  margin-top: 14px;
+  color: var(--primary-dark);
+  background: var(--accent-soft);
+  border: 2px solid #f0cf82;
+  text-align: center;
+}
+
+.feedback,
+.result-box {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 18px;
+}
+
+.feedback:empty {
+  display: none;
+}
+
+.feedback.good {
+  color: #074f3d;
+  background: #e8f5f1;
+  border: 1px solid #b8dfd1;
+}
+
+.feedback.careful {
+  color: #643800;
+  background: #fff5dd;
+  border: 1px solid #f0cf82;
+}
+
+.meter-grid {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.meter-grid div {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  background: #f9f6ee;
+  border-radius: 16px;
+}
+
+.meter-grid span {
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+meter {
+  width: 100%;
+  height: 18px;
+}
+
+.conversation-line {
+  margin: 0;
+  padding: 16px;
+  background: #f9f6ee;
+  border-radius: 18px;
+}
+
+.conversation-line strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--primary-dark);
+}
+
+.status-change {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.result-box {
+  background: #eaf4ff;
+  border: 1px solid #b8d6f3;
+}
+
+.result-box h3 {
+  color: #17476e;
+}
+
+.hidden {
+  display: none;
+}
+
+.error-card {
+  display: none;
+  border-left: 8px solid var(--bad);
+}
+
+.app-footer {
+  padding-top: 8px;
+  padding-bottom: 34px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: 30px;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 360px) {
+  body {
+    font-size: 17px;
+  }
+
+  .section-nav {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+  </style>
 </head>
 <body>
   <header class="app-header">
@@ -149,6 +547,596 @@
     </p>
   </footer>
 
-  <script src="script.js"></script>
+  <script>
+var quizzes = [
+  {
+    question: "部下が「最近ミスばかりで…」と言った時、最初に返す言葉として適切なのは？",
+    scene: "相手は少し落ち込んでいて、責められることを心配している様子です。",
+    choices: [
+      {
+        text: "気合が足りないんじゃない？",
+        correct: false,
+        explanation: "気持ちを受け止める前に評価すると、相手は話しにくくなります。まずは状況を聞く姿勢が大切です。"
+      },
+      {
+        text: "どこが一番困ってる？",
+        correct: true,
+        explanation: "相手を責めずに、困りごとの整理を助ける質問です。最初の一言として使いやすい返し方です。"
+      },
+      {
+        text: "前も言ったよね？",
+        correct: false,
+        explanation: "事実確認が必要な場面でも、最初に責める形になると相談が止まりやすくなります。"
+      }
+    ]
+  },
+  {
+    question: "相手の話を聞く時の「おうむ返し」として自然なのは？",
+    scene: "相手が「お客様対応が重なって、少し焦っていました」と話しました。",
+    choices: [
+      {
+        text: "つまり能力不足ということ？",
+        correct: false,
+        explanation: "相手の言葉を評価に変えてしまうと、防御的になりやすくなります。"
+      },
+      {
+        text: "お客様対応が重なって、焦っていたんですね。",
+        correct: true,
+        explanation: "相手の言葉をそのまま丁寧に返すことで、「聞いてもらえている」と感じやすくなります。"
+      },
+      {
+        text: "それは社会人としてどうかな。",
+        correct: false,
+        explanation: "注意したい気持ちがあっても、まずは状況理解を先に置くと対話が続きます。"
+      }
+    ]
+  },
+  {
+    question: "会議で意見が出にくい時、ファシリテーションとして最初にできることは？",
+    scene: "参加者が黙っていて、誰も最初の発言をしにくそうです。",
+    choices: [
+      {
+        text: "意見がないなら、こちらで決めますと言う。",
+        correct: false,
+        explanation: "早く進みますが、参加者の納得感や主体性は下がりやすくなります。"
+      },
+      {
+        text: "まず1分だけ、各自で考える時間を取る。",
+        correct: true,
+        explanation: "いきなり発言を求めず、考える余白を作ると、発言しやすい人が増えます。"
+      },
+      {
+        text: "誰かを指名して、すぐ答えてもらう。",
+        correct: false,
+        explanation: "場面によっては有効ですが、沈黙が強い時は圧迫感につながることがあります。"
+      }
+    ]
+  },
+  {
+    question: "メンタリングで大切な姿勢として近いものは？",
+    scene: "後輩が今後の仕事の進め方について迷っています。",
+    choices: [
+      {
+        text: "自分の成功例だけを長く話す。",
+        correct: false,
+        explanation: "経験談は役立ちますが、相手の状況に合うか確認しながら扱う必要があります。"
+      },
+      {
+        text: "相手の状況を聞き、必要に応じて経験を共有する。",
+        correct: true,
+        explanation: "メンタリングでは、相手の考えを尊重しつつ、経験や視点を材料として渡す姿勢が大切です。"
+      },
+      {
+        text: "迷う時間は無駄なので、答えを決めてあげる。",
+        correct: false,
+        explanation: "支援のつもりでも、相手が自分で考える機会を奪うことがあります。"
+      }
+    ]
+  }
+];
+
+var conversationSteps = [
+  {
+    speaker: "部下",
+    line: "最近、確認漏れが続いていて、自分でも少し不安です。",
+    choices: [
+      {
+        text: "不安なんですね。どの場面で確認漏れが起きやすいですか？",
+        effect: { rapport: 14, trust: 12, safety: 16 },
+        response: "気持ちを受け止めてから、具体的な場面に進めています。相手は話しやすくなります。"
+      },
+      {
+        text: "それは困るよ。もっと注意して。",
+        effect: { rapport: -12, trust: -8, safety: -16 },
+        response: "注意は必要ですが、最初に責める形になると、原因が見えにくくなります。"
+      },
+      {
+        text: "みんな忙しいから仕方ないよ。",
+        effect: { rapport: 2, trust: -4, safety: 0 },
+        response: "やさしい返しですが、困りごとの整理には進みにくい状態です。"
+      }
+    ]
+  },
+  {
+    speaker: "部下",
+    line: "電話対応のあと、入力を後回しにして忘れることが多いです。",
+    choices: [
+      {
+        text: "電話対応のあとがポイントなんですね。今はどんな流れで入力していますか？",
+        effect: { rapport: 10, trust: 12, safety: 10 },
+        response: "おうむ返しで焦点を合わせ、責めずに業務の流れを確認できています。"
+      },
+      {
+        text: "忘れるのはよくないね。性格の問題かな。",
+        effect: { rapport: -14, trust: -14, safety: -18 },
+        response: "人柄に原因を置くと、防御的になりやすく、改善策も見つかりにくくなります。"
+      },
+      {
+        text: "じゃあ電話に出ないようにしよう。",
+        effect: { rapport: -4, trust: -8, safety: -4 },
+        response: "極端な対策は、現場で続けにくいことがあります。小さく試せる対策が向いています。"
+      }
+    ]
+  },
+  {
+    speaker: "部下",
+    line: "電話後すぐ入力できれば、たぶん減らせると思います。",
+    choices: [
+      {
+        text: "では、明日から1件だけでも電話後すぐ入力を試してみましょうか。",
+        effect: { rapport: 8, trust: 14, safety: 8 },
+        response: "小さな行動に落とし込めています。継続しやすく、振り返りもしやすい進め方です。"
+      },
+      {
+        text: "たぶん、では困る。完璧にやってください。",
+        effect: { rapport: -10, trust: -12, safety: -14 },
+        response: "基準を示すことは大切ですが、心理的安全性が下がると相談が減る可能性があります。"
+      },
+      {
+        text: "まあ、そのうち慣れると思います。",
+        effect: { rapport: 0, trust: -6, safety: -2 },
+        response: "安心感はありますが、行動支援としては少し弱くなります。"
+      }
+    ]
+  }
+];
+
+var diagnosisQuestions = [
+  {
+    question: "部下から相談された時、最初にしやすいことは？",
+    choices: [
+      { text: "すぐに改善策を伝える", type: "directive" },
+      { text: "まず最後まで聞く", type: "listening" },
+      { text: "原因や背景を整理する", type: "analytical" },
+      { text: "一緒にできることを探す", type: "supportive" }
+    ]
+  },
+  {
+    question: "会議で意見が割れた時、あなたが意識しやすいことは？",
+    choices: [
+      { text: "早く方向性を決める", type: "directive" },
+      { text: "全員の気持ちを確認する", type: "listening" },
+      { text: "論点を分けて考える", type: "analytical" },
+      { text: "次の一歩を一緒に決める", type: "supportive" }
+    ]
+  },
+  {
+    question: "新人が失敗した時、自然に出やすい関わり方は？",
+    choices: [
+      { text: "正しい手順を教える", type: "directive" },
+      { text: "まず本人の話を聞く", type: "listening" },
+      { text: "どこでずれたか確認する", type: "analytical" },
+      { text: "次に試す方法を一緒に考える", type: "supportive" }
+    ]
+  },
+  {
+    question: "自分の強みとして近いものは？",
+    choices: [
+      { text: "迷った時に決められる", type: "directive" },
+      { text: "相手が話しやすい空気を作れる", type: "listening" },
+      { text: "物事を整理して考えられる", type: "analytical" },
+      { text: "相手の行動を後押しできる", type: "supportive" }
+    ]
+  }
+];
+
+var diagnosisTypes = {
+  directive: {
+    name: "指示型",
+    summary: "方向性を示す力があります。緊急時や迷いが大きい場面で頼りにされやすいタイプです。",
+    advice: "一方で、最初の30秒だけ相手の話を聞く時間を置くと、納得感が上がりやすくなります。"
+  },
+  listening: {
+    name: "傾聴型",
+    summary: "相手が安心して話せる空気を作りやすいタイプです。相談の入口を作る力があります。",
+    advice: "話を聞いた後に「次に何を試しますか？」と一歩だけ行動へつなげると、支援が強くなります。"
+  },
+  analytical: {
+    name: "分析型",
+    summary: "状況を整理し、原因や論点を見つける力があります。混乱した場面で強みが出ます。",
+    advice: "整理に入る前に「大変でしたね」と一言添えると、相手はより受け止められた感覚を持ちやすくなります。"
+  },
+  supportive: {
+    name: "支援型",
+    summary: "相手と一緒に次の一歩を考える力があります。伴走する関わり方が得意なタイプです。",
+    advice: "支援しすぎて抱え込まないように、本人ができることと周囲が支えることを分けると続けやすくなります。"
+  }
+};
+
+var quizIndex = 0;
+var quizCorrectCount = 0;
+var simulationIndex = 0;
+var diagnosisIndex = 0;
+var diagnosisScores = {};
+var meters = {
+  rapport: 50,
+  trust: 50,
+  safety: 50
+};
+
+var quizArea;
+var quizFeedback;
+var nextQuizButton;
+var quizProgress;
+var quizScoreElement;
+var simulationArea;
+var restartSimulationButton;
+var diagnosisArea;
+var diagnosisResult;
+var restartDiagnosisButton;
+
+function clamp(value) {
+  return Math.max(0, Math.min(100, value));
+}
+
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function createChoiceButton(choice, onClick) {
+  var button = document.createElement("button");
+  button.className = "choice-button";
+  button.type = "button";
+  button.textContent = choice.text;
+  button.onclick = function () {
+    onClick(choice, button);
+  };
+  return button;
+}
+
+function setHidden(element, shouldHide) {
+  if (!element) {
+    return;
+  }
+
+  if (shouldHide) {
+    element.className = addClass(element.className, "hidden");
+  } else {
+    element.className = removeClass(element.className, "hidden");
+  }
+}
+
+function addClass(className, name) {
+  if ((" " + className + " ").indexOf(" " + name + " ") !== -1) {
+    return className;
+  }
+  return className ? className + " " + name : name;
+}
+
+function removeClass(className, name) {
+  return (" " + className + " ").replace(" " + name + " ", " ").replace(/^\s+|\s+$/g, "");
+}
+
+function renderQuiz() {
+  var quiz = quizzes[quizIndex];
+  var scenario;
+  var list;
+  var i;
+  var item;
+
+  quizArea.innerHTML = "";
+  quizFeedback.innerHTML = "";
+  quizFeedback.className = "feedback";
+  setHidden(nextQuizButton, true);
+  quizProgress.innerHTML = (quizIndex + 1) + " / " + quizzes.length;
+  quizScoreElement.innerHTML = calculateQuizScore() + " 点";
+
+  scenario = document.createElement("div");
+  scenario.className = "scenario-box";
+  scenario.innerHTML = "<h3>" + escapeHtml(quiz.question) + "</h3><p>" + escapeHtml(quiz.scene) + "</p>";
+  quizArea.appendChild(scenario);
+
+  list = document.createElement("ul");
+  list.className = "choice-list";
+
+  for (i = 0; i < quiz.choices.length; i += 1) {
+    item = document.createElement("li");
+    item.appendChild(createChoiceButton(quiz.choices[i], handleQuizAnswer));
+    list.appendChild(item);
+  }
+
+  quizArea.appendChild(list);
+}
+
+function handleQuizAnswer(choice, selectedButton) {
+  var buttons = quizArea.getElementsByClassName("choice-button");
+  var i;
+
+  for (i = 0; i < buttons.length; i += 1) {
+    buttons[i].disabled = true;
+  }
+
+  selectedButton.className = addClass(selectedButton.className, choice.correct ? "correct" : "incorrect");
+
+  if (choice.correct) {
+    quizCorrectCount += 1;
+    quizFeedback.className = "feedback good";
+    quizFeedback.innerHTML = "<strong>よい選択です。</strong><br>" + escapeHtml(choice.explanation);
+  } else {
+    quizFeedback.className = "feedback careful";
+    quizFeedback.innerHTML = "<strong>少し注意が必要です。</strong><br>" + escapeHtml(choice.explanation);
+  }
+
+  quizScoreElement.innerHTML = calculateQuizScore() + " 点";
+  nextQuizButton.innerHTML = quizIndex + 1 >= quizzes.length ? "結果を見る" : "次の問題へ";
+  setHidden(nextQuizButton, false);
+}
+
+function showQuizResult() {
+  var quizScore = calculateQuizScore();
+
+  quizArea.innerHTML =
+    '<div class="result-box">' +
+    "<h3>クイズ結果：" + quizScore + " 点</h3>" +
+    "<p>大切なのは、すぐに正すことよりも、まず相手が話せる状態を作ることです。</p>" +
+    "<p>「受け止める」「状況を聞く」「次の一歩を一緒に考える」の順番を意識すると、職場の対話は少し進めやすくなります。</p>" +
+    "</div>";
+  quizFeedback.innerHTML = "";
+  quizFeedback.className = "feedback";
+  nextQuizButton.innerHTML = "もう一度クイズをする";
+  setHidden(nextQuizButton, false);
+}
+
+function handleNextQuiz() {
+  if (quizIndex + 1 < quizzes.length) {
+    quizIndex += 1;
+    renderQuiz();
+    return;
+  }
+
+  if (nextQuizButton.innerHTML === "もう一度クイズをする") {
+    quizIndex = 0;
+    quizCorrectCount = 0;
+    renderQuiz();
+    return;
+  }
+
+  showQuizResult();
+}
+
+function calculateQuizScore() {
+  return Math.round((quizCorrectCount / quizzes.length) * 100);
+}
+
+function updateMeters() {
+  var rapportMeter = document.getElementById("rapport-meter");
+  var trustMeter = document.getElementById("trust-meter");
+  var safetyMeter = document.getElementById("safety-meter");
+
+  rapportMeter.value = meters.rapport;
+  trustMeter.value = meters.trust;
+  safetyMeter.value = meters.safety;
+
+  rapportMeter.innerHTML = meters.rapport + " / 100";
+  trustMeter.innerHTML = meters.trust + " / 100";
+  safetyMeter.innerHTML = meters.safety + " / 100";
+}
+
+function renderSimulation() {
+  var step;
+  var average;
+  var line;
+  var list;
+  var i;
+  var item;
+
+  updateMeters();
+  setHidden(restartSimulationButton, true);
+  simulationArea.innerHTML = "";
+
+  step = conversationSteps[simulationIndex];
+  if (!step) {
+    average = Math.round((meters.rapport + meters.trust + meters.safety) / 3);
+    simulationArea.innerHTML =
+      '<div class="result-box">' +
+      "<h3>会話体験の結果</h3>" +
+      "<p>対話の状態スコアは " + average + " / 100 です。</p>" +
+      "<p>点数そのものよりも、相手が話しやすい入口を作れたか、次の一歩まで一緒に整理できたかを振り返ってみましょう。</p>" +
+      "</div>";
+    setHidden(restartSimulationButton, false);
+    return;
+  }
+
+  line = document.createElement("p");
+  line.className = "conversation-line";
+  line.innerHTML = "<strong>" + escapeHtml(step.speaker) + "</strong>" + escapeHtml(step.line);
+  simulationArea.appendChild(line);
+
+  list = document.createElement("ul");
+  list.className = "choice-list";
+
+  for (i = 0; i < step.choices.length; i += 1) {
+    item = document.createElement("li");
+    item.appendChild(createChoiceButton(step.choices[i], handleSimulationChoice));
+    list.appendChild(item);
+  }
+
+  simulationArea.appendChild(list);
+}
+
+function handleSimulationChoice(choice) {
+  var nextButton;
+
+  meters = {
+    rapport: clamp(meters.rapport + choice.effect.rapport),
+    trust: clamp(meters.trust + choice.effect.trust),
+    safety: clamp(meters.safety + choice.effect.safety)
+  };
+  updateMeters();
+
+  simulationArea.innerHTML =
+    '<div class="feedback ' + (choice.effect.safety >= 0 ? "good" : "careful") + '">' +
+    "<strong>選択のふりかえり</strong><br>" +
+    escapeHtml(choice.response) +
+    '<p class="status-change">' +
+    "ラポール " + formatEffect(choice.effect.rapport) + " / " +
+    "信頼 " + formatEffect(choice.effect.trust) + " / " +
+    "心理的安全性 " + formatEffect(choice.effect.safety) +
+    "</p>" +
+    "</div>";
+
+  nextButton = document.createElement("button");
+  nextButton.className = "primary-button";
+  nextButton.type = "button";
+  nextButton.innerHTML = simulationIndex + 1 >= conversationSteps.length ? "結果を見る" : "次へ進む";
+  nextButton.onclick = function () {
+    simulationIndex += 1;
+    renderSimulation();
+  };
+  simulationArea.appendChild(nextButton);
+}
+
+function formatEffect(value) {
+  if (value > 0) {
+    return "+" + value;
+  }
+  return String(value);
+}
+
+function restartSimulation() {
+  simulationIndex = 0;
+  meters = {
+    rapport: 50,
+    trust: 50,
+    safety: 50
+  };
+  renderSimulation();
+}
+
+function renderDiagnosis() {
+  var question;
+  var scenario;
+  var list;
+  var i;
+  var item;
+
+  setHidden(diagnosisResult, true);
+  setHidden(restartDiagnosisButton, true);
+  diagnosisArea.innerHTML = "";
+
+  question = diagnosisQuestions[diagnosisIndex];
+  if (!question) {
+    showDiagnosisResult();
+    return;
+  }
+
+  scenario = document.createElement("div");
+  scenario.className = "scenario-box";
+  scenario.innerHTML = "<h3>" + (diagnosisIndex + 1) + ". " + escapeHtml(question.question) + "</h3>";
+  diagnosisArea.appendChild(scenario);
+
+  list = document.createElement("ul");
+  list.className = "choice-list";
+
+  for (i = 0; i < question.choices.length; i += 1) {
+    item = document.createElement("li");
+    item.appendChild(createChoiceButton(question.choices[i], handleDiagnosisChoice));
+    list.appendChild(item);
+  }
+
+  diagnosisArea.appendChild(list);
+}
+
+function handleDiagnosisChoice(choice) {
+  diagnosisScores[choice.type] = (diagnosisScores[choice.type] || 0) + 1;
+  diagnosisIndex += 1;
+  renderDiagnosis();
+}
+
+function showDiagnosisResult() {
+  var topType = "supportive";
+  var topScore = -1;
+  var key;
+  var result;
+
+  for (key in diagnosisScores) {
+    if (diagnosisScores.hasOwnProperty(key) && diagnosisScores[key] > topScore) {
+      topScore = diagnosisScores[key];
+      topType = key;
+    }
+  }
+
+  result = diagnosisTypes[topType];
+  diagnosisArea.innerHTML = "";
+  diagnosisResult.innerHTML =
+    "<h3>" + escapeHtml(result.name) + "タイプ</h3>" +
+    "<p>" + escapeHtml(result.summary) + "</p>" +
+    "<p>" + escapeHtml(result.advice) + "</p>";
+  setHidden(diagnosisResult, false);
+  setHidden(restartDiagnosisButton, false);
+}
+
+function restartDiagnosis() {
+  diagnosisIndex = 0;
+  diagnosisScores = {};
+  renderDiagnosis();
+}
+
+function showStartupError() {
+  var errorBox = document.getElementById("app-error");
+  if (errorBox) {
+    errorBox.style.display = "block";
+  }
+}
+
+function initializeApp() {
+  quizArea = document.getElementById("quiz-area");
+  quizFeedback = document.getElementById("quiz-feedback");
+  nextQuizButton = document.getElementById("next-quiz-button");
+  quizProgress = document.getElementById("quiz-progress");
+  quizScoreElement = document.getElementById("quiz-score");
+  simulationArea = document.getElementById("simulation-area");
+  restartSimulationButton = document.getElementById("restart-simulation-button");
+  diagnosisArea = document.getElementById("diagnosis-area");
+  diagnosisResult = document.getElementById("diagnosis-result");
+  restartDiagnosisButton = document.getElementById("restart-diagnosis-button");
+
+  if (!quizArea || !simulationArea || !diagnosisArea) {
+    showStartupError();
+    return;
+  }
+
+  nextQuizButton.onclick = handleNextQuiz;
+  restartSimulationButton.onclick = restartSimulation;
+  restartDiagnosisButton.onclick = restartDiagnosis;
+
+  renderQuiz();
+  renderSimulation();
+  renderDiagnosis();
+}
+
+try {
+  initializeApp();
+} catch (error) {
+  showStartupError();
+}
+  </script>
+</body>
+</html>
+
 </body>
 </html>
