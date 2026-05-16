@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#207866">
+  <title>人との関わり方ミニ体験</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <p class="eyebrow">直方社会保険委員会 LINE登録特典</p>
+    <h1>人との関わり方<br>ミニ体験</h1>
+    <p class="lead">
+      コーチング・ファシリテーション・メンタリングの入口を、
+      5〜10分でやさしく体験できます。
+    </p>
+  </header>
+
+  <main>
+    <section class="card intro-card" aria-labelledby="intro-title">
+      <h2 id="intro-title">むずかしい理論の前に</h2>
+      <p>
+        まずは、相手の話をどう受け止めるか、どんな質問をすると話しやすくなるかを、
+        クイズと会話選択で試してみましょう。
+      </p>
+      <div class="feature-grid">
+        <span>傾聴</span>
+        <span>質問</span>
+        <span>ラポール</span>
+        <span>支援姿勢</span>
+      </div>
+    </section>
+
+    <nav class="section-nav" aria-label="学習メニュー">
+      <a href="#overview">全体像</a>
+      <a href="#quiz">ミニクイズ</a>
+      <a href="#simulation">会話体験</a>
+      <a href="#diagnosis">ミニ診断</a>
+    </nav>
+
+    <section id="overview" class="card" aria-labelledby="overview-title">
+      <p class="section-label">Step 1</p>
+      <h2 id="overview-title">関わり方の全体像</h2>
+      <p>
+        相手を変えようとする前に、まず「安心して話せる関係」を作ることが出発点です。
+      </p>
+      <ol class="flow-list">
+        <li>
+          <span class="flow-number">1</span>
+          <div>
+            <strong>関係構築</strong>
+            <p>相手が話してもよいと思える空気を作る。</p>
+          </div>
+        </li>
+        <li>
+          <span class="flow-number">2</span>
+          <div>
+            <strong>傾聴</strong>
+            <p>結論を急がず、事実と気持ちを受け止める。</p>
+          </div>
+        </li>
+        <li>
+          <span class="flow-number">3</span>
+          <div>
+            <strong>質問</strong>
+            <p>責める質問ではなく、整理を助ける質問をする。</p>
+          </div>
+        </li>
+        <li>
+          <span class="flow-number">4</span>
+          <div>
+            <strong>整理</strong>
+            <p>困りごと、背景、次にできることを一緒に見える形にする。</p>
+          </div>
+        </li>
+        <li>
+          <span class="flow-number">5</span>
+          <div>
+            <strong>行動支援</strong>
+            <p>小さく試せる一歩を決め、必要な支援を確認する。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="quiz" class="card" aria-labelledby="quiz-title">
+      <p class="section-label">Step 2</p>
+      <h2 id="quiz-title">ミニクイズ</h2>
+      <p class="support-text">正解探しというより、「相手が話しやすくなる返し方」を試すコーナーです。</p>
+      <div class="progress-row">
+        <span id="quiz-progress">1 / 1</span>
+        <span id="quiz-score">0 点</span>
+      </div>
+      <div id="quiz-area" class="interactive-area"></div>
+      <div id="quiz-feedback" class="feedback" aria-live="polite"></div>
+      <button id="next-quiz-button" class="primary-button hidden" type="button">次の問題へ</button>
+    </section>
+
+    <section id="simulation" class="card" aria-labelledby="simulation-title">
+      <p class="section-label">Step 3</p>
+      <h2 id="simulation-title">会話シミュレーション</h2>
+      <p class="support-text">
+        部下との短い面談を想定しています。選択によって、ラポール・信頼・心理的安全性が変化します。
+      </p>
+      <div class="meter-grid" aria-label="会話状態">
+        <div>
+          <span>ラポール</span>
+          <meter id="rapport-meter" min="0" max="100" value="50"></meter>
+        </div>
+        <div>
+          <span>信頼</span>
+          <meter id="trust-meter" min="0" max="100" value="50"></meter>
+        </div>
+        <div>
+          <span>心理的安全性</span>
+          <meter id="safety-meter" min="0" max="100" value="50"></meter>
+        </div>
+      </div>
+      <div id="simulation-area" class="interactive-area"></div>
+      <button id="restart-simulation-button" class="secondary-button hidden" type="button">もう一度ためす</button>
+    </section>
+
+    <section id="diagnosis" class="card" aria-labelledby="diagnosis-title">
+      <p class="section-label">Step 4</p>
+      <h2 id="diagnosis-title">あなたはどのタイプ？</h2>
+      <p class="support-text">
+        普段の関わり方の傾向を、軽い診断として見てみましょう。良い・悪いではなく、得意な入り口の確認です。
+      </p>
+      <div id="diagnosis-area" class="interactive-area"></div>
+      <div id="diagnosis-result" class="result-box hidden" aria-live="polite"></div>
+      <button id="restart-diagnosis-button" class="secondary-button hidden" type="button">診断をやり直す</button>
+    </section>
+
+    <section id="app-error" class="card error-card" aria-live="polite">
+      <h2>うまく読み込めませんでした</h2>
+      <p>
+        画面を再読み込みしてください。LINE内ブラウザで動かない場合は、
+        右上メニューから「外部ブラウザで開く」を試してください。
+      </p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>
+      このミニアプリは、職場の対話を少しだけ楽にするための入口です。
+      深刻な相談や健康問題は、社内窓口・専門機関への相談も検討してください。
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
